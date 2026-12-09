@@ -38,6 +38,19 @@ export default function Footer() {
           <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>
           <a href="/delete-account" target="_blank" rel="noopener">Delete account</a>
         </nav>
+
+        <div className="site-footer__col" aria-label="Contact">
+          <h4>Contact</h4>
+          <p className="site-footer__address">
+            <strong>DSV Corporation Pty Ltd</strong>
+            <br />
+            37 Vanburn Rd
+            <br />
+            Truganina VIC 3029, Australia
+          </p>
+          <a href="tel:130092180">1300 92 180</a>
+          <a href="mailto:support@dsvcorp.com.au">support@dsvcorp.com.au</a>
+        </div>
       </div>
 
       <div className="site-footer__bottom">
