@@ -8,12 +8,15 @@ export default function App() {
   const route = useRoute()
   useScrollOnRoute(route)
 
-  const page = route.path === '/legal' ? <Legal /> : <Home />
+  // The legal page stands alone (opened in a new tab): no site header or footer.
+  if (route.path === '/legal') {
+    return <Legal />
+  }
 
   return (
     <div className="site">
       <Header />
-      {page}
+      <Home />
       <Footer />
     </div>
   )
