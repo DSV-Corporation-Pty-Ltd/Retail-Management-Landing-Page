@@ -34,9 +34,9 @@ export default function Footer() {
 
         <nav className="site-footer__col" aria-label="Legal">
           <h4>Legal</h4>
-          <Link to="/legal#privacy">Privacy Policy</Link>
-          <Link to="/legal#terms">Terms &amp; Conditions</Link>
-          <Link to="/legal#delete-account">Delete account</Link>
+          <a href="/legal#privacy" target="_blank" rel="noopener">Privacy Policy</a>
+          <a href="/legal#terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+          <a href="/legal#delete-account" target="_blank" rel="noopener">Delete account</a>
         </nav>
       </div>
 
@@ -45,11 +45,11 @@ export default function Footer() {
           © {year} DSV Corporation Pty Ltd. All rights reserved.
         </span>
         <span className="site-footer__bottomlinks">
-          <Link to="/legal#privacy">Privacy</Link>
+          <a href="/legal#privacy" target="_blank" rel="noopener">Privacy</a>
           <span aria-hidden="true">·</span>
-          <Link to="/legal#terms">Terms</Link>
+          <a href="/legal#terms" target="_blank" rel="noopener">Terms</a>
           <span aria-hidden="true">·</span>
-          <Link to="/legal#delete-account">Delete account</Link>
+          <a href="/legal#delete-account" target="_blank" rel="noopener">Delete account</a>
         </span>
       </div>
     </footer>
