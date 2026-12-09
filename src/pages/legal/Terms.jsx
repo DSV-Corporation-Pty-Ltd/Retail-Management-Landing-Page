@@ -1,0 +1,76 @@
+import { LegalHead, Ph, LAST_UPDATED } from './Shared.jsx'
+
+export default function Terms() {
+  return (
+    <main className="legal">
+      <LegalHead title="Terms & Conditions" current="/terms" />
+
+      <section className="legal__section">
+        <p className="legal__updated">Last updated: {LAST_UPDATED}</p>
+
+        <p>
+          These terms apply to your use of the <strong>DSV Corp Retail</strong> website
+          and app (&ldquo;the Service&rdquo;), provided by DSV Corporation Pty Ltd
+          (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By using the Service, you agree to them.
+        </p>
+
+        <ol className="legal__terms">
+          <li>
+            <strong>Accounts.</strong> You must give accurate information and keep your
+            sign-in details safe. The business owner is responsible for the people they
+            invite and the access they give them.
+          </li>
+          <li>
+            <strong>Plans and payment.</strong> Paid plans are billed in advance through
+            Razorpay or Stripe. Plans renew automatically until you cancel them. If you
+            cancel, your plan stays active until the end of the period you&rsquo;ve paid
+            for. Except where the law requires otherwise, payments are not refunded.
+          </li>
+          <li>
+            <strong>Your data.</strong> Data you enter belongs to you, and you&rsquo;re
+            responsible for having the right to enter it, including your customers&rsquo;
+            details. We use it only as our Privacy Policy describes.
+          </li>
+          <li>
+            <strong>Acceptable use.</strong> Don&rsquo;t use the Service for anything
+            illegal, don&rsquo;t try to break into it or disrupt it, and don&rsquo;t
+            resell it without our written permission.
+          </li>
+          <li>
+            <strong>Tax and records.</strong> The Service helps you keep records and
+            prepare tax returns (GST/VAT). You&rsquo;re responsible for checking them and
+            for what you file.
+          </li>
+          <li>
+            <strong>Availability.</strong> We work to keep the Service running, but it
+            may sometimes be unavailable, for example during planned maintenance, which
+            we announce in advance. You can keep billing offline in the app.
+          </li>
+          <li>
+            <strong>Changes to the Service.</strong> We may add, change or remove
+            features. If we make important changes to these terms, we&rsquo;ll let you
+            know.
+          </li>
+          <li>
+            <strong>Ending.</strong> You can close your account at any time (see the
+            &ldquo;Delete account&rdquo; page). We may suspend accounts that break these
+            terms.
+          </li>
+          <li>
+            <strong>Liability.</strong> To the extent the law allows, the Service is
+            provided &ldquo;as is&rdquo;, and we&rsquo;re not liable for indirect losses
+            such as lost profits. Nothing in these terms limits your rights under the
+            Australian Consumer Law.
+          </li>
+          <li>
+            <strong>Governing law.</strong> These terms are governed by the laws of{' '}
+            <Ph>STATE</Ph>, Australia.
+          </li>
+          <li>
+            <strong>Contact:</strong> <Ph>SUPPORT EMAIL</Ph>
+          </li>
+        </ol>
+      </section>
+    </main>
+  )
+}

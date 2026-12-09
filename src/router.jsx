@@ -15,6 +15,11 @@ export function navigate(to) {
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
+export function replace(to) {
+  window.history.replaceState({}, '', to)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 export function useRoute() {
   const [route, setRoute] = useState(current)
 

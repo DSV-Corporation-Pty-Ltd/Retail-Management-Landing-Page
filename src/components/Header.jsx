@@ -52,7 +52,7 @@ export default function Header() {
         <nav className="site-header__nav" aria-label="Main">
           <Link to="/#features">Features</Link>
           <Link to="/#pricing">Pricing</Link>
-          <a href="/legal" target="_blank" rel="noopener">Legal</a>
+          <a href="/privacy" target="_blank" rel="noopener">Legal</a>
         </nav>
 
         <Link to="/#early-access" className="button button--primary site-header__cta">
