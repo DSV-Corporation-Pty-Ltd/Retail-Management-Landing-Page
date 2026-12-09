@@ -1,4 +1,4 @@
-import { LegalHead, Ph, LAST_UPDATED } from './Shared.jsx'
+import { LegalHead, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
 
 export default function Terms() {
   return (
@@ -18,7 +18,8 @@ export default function Terms() {
           <li>
             <strong>Accounts.</strong> You must give accurate information and keep your
             sign-in details safe. The business owner is responsible for the people they
-            invite and the access they give them.
+            invite and the access they give them. If you think an account has been
+            misused, tell us straight away.
           </li>
           <li>
             <strong>Plans and payment.</strong> Paid plans are billed in advance through
@@ -29,7 +30,8 @@ export default function Terms() {
           <li>
             <strong>Your data.</strong> Data you enter belongs to you, and you&rsquo;re
             responsible for having the right to enter it, including your customers&rsquo;
-            details. We use it only as our Privacy Policy describes.
+            details. We use it only as our Privacy Policy describes. Before you close
+            your account, you can export your data where the Service offers an export.
           </li>
           <li>
             <strong>Acceptable use.</strong> Don&rsquo;t use the Service for anything
@@ -38,8 +40,13 @@ export default function Terms() {
           </li>
           <li>
             <strong>Tax and records.</strong> The Service helps you keep records and
-            prepare tax returns (GST/VAT). You&rsquo;re responsible for checking them and
-            for what you file.
+            prepare tax returns and e-invoices (GST/VAT). It is not tax or legal advice.
+            You&rsquo;re responsible for checking your records and for what you file.
+          </li>
+          <li>
+            <strong>Gift cards, loyalty and store credit.</strong> These are offered by
+            your business to its customers. The business is responsible for their terms
+            and for honouring them.
           </li>
           <li>
             <strong>Availability.</strong> We work to keep the Service running, but it
@@ -48,13 +55,13 @@ export default function Terms() {
           </li>
           <li>
             <strong>Changes to the Service.</strong> We may add, change or remove
-            features. If we make important changes to these terms, we&rsquo;ll let you
-            know.
+            features, as long as the main features of your plan stay. If we make
+            important changes to these terms, we&rsquo;ll let you know in advance.
           </li>
           <li>
-            <strong>Ending.</strong> You can close your account at any time (see the
-            &ldquo;Delete account&rdquo; page). We may suspend accounts that break these
-            terms.
+            <strong>Ending.</strong> You can close your account at any time (see
+            &ldquo;Delete your account and data&rdquo;). We may suspend accounts that
+            break these terms.
           </li>
           <li>
             <strong>Liability.</strong> To the extent the law allows, the Service is
@@ -63,11 +70,12 @@ export default function Terms() {
             Australian Consumer Law.
           </li>
           <li>
-            <strong>Governing law.</strong> These terms are governed by the laws of{' '}
-            <Ph>STATE</Ph>, Australia.
+            <strong>Governing law.</strong> These terms are governed by the laws of
+            Victoria, Australia, and the courts of Victoria have jurisdiction.
           </li>
           <li>
-            <strong>Contact:</strong> <Ph>SUPPORT EMAIL</Ph>
+            <strong>Contact:</strong> DSV Corporation Pty Ltd, {COMPANY_ADDRESS} ·{' '}
+            <a href={'mailto:' + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
           </li>
         </ol>
       </section>

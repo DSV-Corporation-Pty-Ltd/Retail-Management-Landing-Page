@@ -2,11 +2,8 @@ import { Link } from '../../router.jsx'
 import Logo from '../../components/Logo.jsx'
 
 export const LAST_UPDATED = '9 December 2026'
-
-/* Values still to be decided render as highlighted [placeholders]. */
-export function Ph({ children }) {
-  return <mark className="ph">[{children}]</mark>
-}
+export const SUPPORT_EMAIL = 'support@dsvcorp.com.au'
+export const COMPANY_ADDRESS = '37 Vanburn Rd, Truganina VIC 3029, Australia'
 
 const PAGES = [
   ['/privacy', 'Privacy Policy'],
