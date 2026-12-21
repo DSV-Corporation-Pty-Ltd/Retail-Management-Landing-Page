@@ -5,6 +5,9 @@ import Home from './pages/Home.jsx'
 import Feature from './pages/Feature.jsx'
 import Pricing from './pages/Pricing.jsx'
 import Contact from './pages/Contact.jsx'
+import Seo from './components/Seo.jsx'
+import StructuredData from './components/StructuredData.jsx'
+import { seoFor } from './seo.js'
 import Features from './pages/Features.jsx'
 import Privacy from './pages/legal/Privacy.jsx'
 import Terms from './pages/legal/Terms.jsx'
@@ -51,14 +54,19 @@ export default function App() {
   useScrollOnRoute(route)
 
   // The legal pages stand alone (opened in a new tab): no site header or footer.
+  // They still get their head tags — they carry noindex, and a tab somebody has
+  // opened should say what it is.
   const path = route.path.replace(/\/+$/, '') || '/'
-  if (path === '/privacy') return <Privacy />
-  if (path === '/terms') return <Terms />
-  if (path === '/delete-account') return <DeleteAccount />
+  const seo = seoFor(path)
+  if (path === '/privacy') return (<><Seo path={path} /><Privacy /></>)
+  if (path === '/terms') return (<><Seo path={path} /><Terms /></>)
+  if (path === '/delete-account') return (<><Seo path={path} /><DeleteAccount /></>)
   if (path === '/legal') return <LegalForward hash={route.hash} />
 
   return (
     <div className="site">
+      <Seo path={path} />
+      <StructuredData path={path} title={seo.title} />
       <Header />
       {pageFor(path)}
       <Footer />
