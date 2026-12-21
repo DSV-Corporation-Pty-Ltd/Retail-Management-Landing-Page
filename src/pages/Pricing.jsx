@@ -115,7 +115,7 @@ export default function Pricing() {
         </a>
       </PageHero>
 
-      <section className="section section--tight">
+      <section className="section section--tight plan-compare">
         {loading ? (
           <div className="plan-grid" aria-busy="true">
             {[0, 1, 2].map((i) => (
@@ -141,24 +141,43 @@ export default function Pricing() {
           </div>
         ) : (
           <>
+            {/* The band's own heading, in white on the gradient, exactly as the
+                app's Subscription page carries it. */}
+            <div className="plan-compare__head reveal">
+              <div>
+                <h2 className="plan-compare__title">Compare the plans</h2>
+                <p className="plan-compare__hint">
+                  Every new business starts free. Change plan or stop renewing whenever you like.
+                </p>
+              </div>
+            </div>
+
             {periods.length > 1 && (
-              <div className="period-switch reveal" role="group" aria-label="Billing period">
-                {periods.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    className={'period-switch__option' + (m === chosen ? ' is-on' : '')}
-                    aria-pressed={m === chosen}
-                    onClick={() => setMonths(m)}
-                  >
-                    {m === 1 ? 'Monthly' : m === 12 ? 'Yearly' : m + ' months'}
-                    {savingOf[m] > 0 && <span className="period-switch__save">save {savingOf[m]}%</span>}
-                  </button>
-                ))}
+              <div className="plan-periods reveal">
+                <div
+                  className="segmented"
+                  role="group"
+                  aria-label="Billing period"
+                  style={{ '--segments': periods.length }}
+                >
+                  {periods.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className={'segmented__option' + (m === chosen ? ' is-selected' : '')}
+                      aria-pressed={m === chosen}
+                      onClick={() => setMonths(m)}
+                    >
+                      {m === 1 ? 'Monthly' : m === 12 ? 'Yearly' : m + ' months'}
+                      {savingOf[m] > 0 && <span className="segmented__save">save {savingOf[m]}%</span>}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
             <div className="plan-grid">
+              <div className="plan-grid__stage">
               {plans.map((plan, i) => {
                 const price = (plan.prices || []).find((p) => p.months === chosen)
                 const best = plans.length > 1 && i === Math.floor(plans.length / 2)
@@ -230,8 +249,9 @@ export default function Pricing() {
                   </article>
                 )
               })}
+              </div>
             </div>
-            <p className="plan-foot reveal">
+            <p className="plan-page__note reveal">
               Prices in {currencyCode === 'INR' ? 'Indian rupees' : currencyCode}, shown as you will be
               charged. Taxes as applicable.
             </p>

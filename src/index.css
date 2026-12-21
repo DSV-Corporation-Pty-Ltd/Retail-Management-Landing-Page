@@ -59,6 +59,8 @@
   --z-header: 40;
 
   --accent: #1e3a8a;
+  /* The dot texture the app lays over its coloured bands. */
+  --texture-dots: radial-gradient(color-mix(in srgb, var(--color-text) 7%, transparent) 1px, transparent 1.4px);
   --accent-strong: #172e6e;
   --accent-partner: #3b82f6;
 
@@ -115,6 +117,7 @@
     --color-accent-border: color-mix(in srgb, var(--accent) 45%, transparent);
 
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --texture-dots: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px);
     --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
     --shadow-header: 0 8px 24px rgba(0, 0, 0, 0.45);
