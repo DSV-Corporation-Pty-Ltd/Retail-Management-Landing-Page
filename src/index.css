@@ -64,6 +64,8 @@
 
   /* Light theme (the app's light palette) */
   --color-canvas: #f4f5fb;
+  /* The heroes sit on plain white, not on the faintly blue canvas. */
+  --color-hero: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #f5f6fb;
   --color-surface-hover: #eef0f8;
@@ -81,18 +83,22 @@
   --color-accent-text: var(--accent-strong);
   --color-accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --color-accent-softer: color-mix(in srgb, var(--accent) 6%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--accent) 28%, transparent);
 
   --shadow-sm: 0 2px 8px rgba(20, 22, 49, 0.06);
   --shadow-md: 0 10px 30px rgba(20, 22, 49, 0.1);
+  --shadow-lg: 0 24px 60px rgba(20, 22, 49, 0.14);
   --shadow-header: 0 8px 24px rgba(20, 22, 49, 0.08);
 
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark is chosen with the switch in the header, not taken from the computer:
+   the site opens light for everyone and remembers what you pick. */
+:root[data-theme='dark'] {
     /* The app's dark palette */
     --color-canvas: #090b16;
+    --color-hero: #090b16;
     --color-surface: #11142a;
     --color-surface-muted: #151933;
     --color-surface-hover: #1c2140;
@@ -106,14 +112,15 @@
     --color-accent-text: color-mix(in srgb, var(--accent) 62%, white);
     --color-accent-soft: color-mix(in srgb, var(--accent) 20%, transparent);
     --color-accent-softer: color-mix(in srgb, var(--accent) 10%, transparent);
+    --color-accent-border: color-mix(in srgb, var(--accent) 45%, transparent);
 
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
     --shadow-header: 0 8px 24px rgba(0, 0, 0, 0.45);
 
     color-scheme: dark;
   }
-}
 
 * {
   box-sizing: border-box;
