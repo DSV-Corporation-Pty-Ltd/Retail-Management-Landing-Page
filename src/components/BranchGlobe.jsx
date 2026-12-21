@@ -526,25 +526,6 @@ export default function BranchGlobe() {
       </div>
 
 
-      {/* Hardware and software indicators */}
-
-      <div className="globe__legend">
-
-        <span>
-          <i className="legend-dot legend-dot--hardware" />
-
-          Compatible hardware
-        </span>
-
-        <span>
-          <i className="legend-dot legend-dot--software" />
-
-          Software features
-        </span>
-
-      </div>
-
-
       {/* Wide shallow globe */}
 
       <div

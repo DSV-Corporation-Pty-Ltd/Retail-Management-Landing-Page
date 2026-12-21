@@ -93,59 +93,6 @@
 
 
 /* ========================================
-   HARDWARE AND SOFTWARE LEGEND
-   ======================================== */
-
-.globe__legend {
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  flex-wrap: wrap;
-
-  gap: 24px;
-
-  margin: 28px auto 0;
-
-  padding: 0 20px;
-}
-
-.globe__legend span {
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  font-size: 13px;
-
-  font-weight: 500;
-
-  color: var(--color-text-muted, #647084);
-}
-
-.legend-dot {
-  display: inline-block;
-
-  width: 8px;
-
-  height: 8px;
-
-  border-radius: 50%;
-}
-
-.legend-dot--hardware {
-  background: var(--hardware-color);
-}
-
-.legend-dot--software {
-  background: var(--software-color);
-}
-
-
-/* ========================================
    WIDE SHALLOW GLOBE STAGE
    ======================================== */
 
@@ -537,16 +484,6 @@
 
   .globe__blurb {
     font-size: 15px;
-  }
-
-  .globe__legend {
-    margin-top: 26px;
-
-    gap: 16px;
-  }
-
-  .globe__legend span {
-    font-size: 12px;
   }
 
   .globe__stage {
