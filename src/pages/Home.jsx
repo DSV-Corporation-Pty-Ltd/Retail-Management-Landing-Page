@@ -99,7 +99,7 @@ export default function Home() {
           <div className="yourway__deck reveal">
             <figure className="ycard ycard--back">
               <img
-                src="/shots/reports-dark.jpg"
+                src="/shots/reports-dark.webp"
                 alt="Reports in the dark theme"
                 width="1600"
                 height="1000"
@@ -108,7 +108,7 @@ export default function Home() {
             </figure>
             <figure className="ycard ycard--main">
               <img
-                src="/shots/appearance.jpg"
+                src="/shots/appearance.webp"
                 alt="The appearance settings: seven light styles, seven dark styles and fifteen languages"
                 width="1600"
                 height="1000"
@@ -117,7 +117,7 @@ export default function Home() {
             </figure>
             <figure className="ycard ycard--front">
               <img
-                src="/shots/dashboard-arabic.jpg"
+                src="/shots/dashboard-arabic.webp"
                 alt="The same dashboard in Arabic, laid out right to left in a dark theme"
                 width="1600"
                 height="1000"

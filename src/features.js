@@ -16,7 +16,7 @@ export const FEATURES = [
     blurb:
       'Scan or tap, hold a bill while a customer fetches one more thing, split the payment, print or send the receipt. It keeps billing when the internet drops and catches up by itself.',
     shot: {
-      src: 'pos.jpg',
+      src: 'pos.webp',
       alt: 'The billing counter with items on the bill and the total',
       caption: 'The counter screen: products on the left, the bill on the right, collect at the bottom.',
     },
@@ -56,7 +56,7 @@ export const FEATURES = [
     blurb:
       'Live quantities in every shop and warehouse, goods moving between them, counts that correct the books, and the whole purchase side from the order to the supplier payment.',
     shot: {
-      src: 'products.jpg',
+      src: 'products.webp',
       alt: 'The products screen showing items with photos, prices and tax rates',
       caption: 'Products with photos, variants, barcodes, HSN codes and the price each shop sells at.',
     },
@@ -96,7 +96,7 @@ export const FEATURES = [
     blurb:
       'Every sale, purchase, expense and payment posts itself into real double-entry accounts. No month-end scramble, and no spreadsheet handed to an accountant who then asks what a line was.',
     shot: {
-      src: 'profit-loss.jpg',
+      src: 'profit-loss.webp',
       alt: 'The profit and loss statement showing income, cost of goods sold and net profit',
       caption: 'Profit & loss, with the arithmetic shown rather than asserted.',
     },
@@ -171,7 +171,7 @@ export const FEATURES = [
     blurb:
       'Design your own roles, down to which shops a person works at and whether they may see anyone else\u2019s records. The server decides every single time — hiding a button is not security, and we do not pretend it is.',
     shot: {
-      src: 'roles.jpg',
+      src: 'roles.webp',
       alt: 'The roles screen listing roles with how many of 82 permissions each one has',
       caption: 'Ready-made roles you can copy, and 82 permissions to tick as you like.',
     },
@@ -211,7 +211,7 @@ export const FEATURES = [
     blurb:
       'A live dashboard for every shop, and reports that already know the question: what sold, what is stuck on the shelf, who owes you, what each person sold, and where the money went.',
     shot: {
-      src: 'reports.jpg',
+      src: 'reports.webp',
       alt: 'The reports screen showing net sales, average bill, tax and sales day by day',
       caption: 'Net sales, average bill, tax collected — and which days carried the month.',
     },
