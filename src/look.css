@@ -1,0 +1,256 @@
+/* "Have a proper look": a dark strip of names over three colour panels. */
+
+.look {
+  overflow: hidden;
+  /* A band of plain page under the panels. Flush, their bottom edge was also
+     the next section's top edge, and the two read as one block. */
+  margin-bottom: var(--space-12);
+}
+
+/* ---------- the strip ---------- */
+
+/* Plain. No band, no gradient, no weave — the page carries straight on, and
+   the only colour up here is the blue on the name that is up and its timer. */
+.look__top {
+  background: var(--color-hero);
+  color: var(--color-text);
+  padding: var(--space-16) var(--space-6) var(--space-12);
+  text-align: center;
+}
+
+.look__head {
+  max-width: 760px;
+  margin: 0 auto var(--space-10);
+}
+
+.look__top .section__title {
+  color: var(--color-text);
+}
+
+.look__top .section__sub {
+  color: var(--color-text-muted);
+}
+
+.look__tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-10);
+  flex-wrap: wrap;
+}
+
+/* Just the name and its timer. */
+.looktab {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 210px;
+  color: var(--color-text-subtle);
+  transition: color 240ms var(--ease-out);
+}
+
+.looktab:hover,
+.looktab:focus-visible {
+  color: var(--color-text);
+}
+
+/* The one that is up is in the app's blue, name and icon together. */
+.looktab.is-on {
+  color: var(--color-accent-text);
+}
+
+.looktab svg {
+  opacity: 0.7;
+}
+
+.looktab.is-on svg {
+  opacity: 1;
+}
+
+.looktab > span:not(.looktab__bar) {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-align: start;
+}
+
+/* The bar under each name fills while that group is up, so the change never
+   comes as a surprise. */
+.looktab__bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.looktab__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.looktab.is-on .looktab__fill {
+  transform: scaleX(1);
+}
+
+.looktab.is-on .looktab__fill.is-running {
+  animation: looktab-fill 9s linear forwards;
+}
+
+@keyframes looktab-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- the three colour panels ---------- */
+
+.look__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lookcol {
+  position: relative;
+  isolation: isolate;
+  min-height: 540px;
+  padding: var(--space-12) var(--space-8) 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-6);
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  animation: lookcol-in 620ms var(--ease-out) both;
+  animation-delay: var(--in, 0ms);
+}
+
+@keyframes lookcol-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The cloth: two soft lights across a deep colour, with a fine grain over it
+   so the flat fill never looks like a flat fill. */
+.lookcol::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(130% 80% at 18% 8%, rgb(255 255 255 / 0.22), transparent 58%),
+    radial-gradient(120% 90% at 88% 96%, rgb(255 255 255 / 0.14), transparent 62%),
+    linear-gradient(152deg, var(--c1), var(--c2) 56%, var(--c3));
+}
+
+.lookcol::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.3;
+  background:
+    repeating-linear-gradient(118deg, rgb(255 255 255 / 0.055) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(42deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 6px);
+}
+
+/* Five depths of the one family, taken off the hero illustration: its royal
+   blue, its indigo, its cyan and teal discs, and the deep ink the whole thing
+   is drawn in. The clay, plum, green and rose that used to be here belonged to
+   no part of the app. Amber stays what it is in the drawing — an accent inside
+   the white windows, never a whole panel, or it would fight them. */
+.lookcol--blue   { --c1: #2a5fd0; --c2: #1c43a4; --c3: #122c6d; }
+.lookcol--indigo { --c1: #3a44b4; --c2: #282f8c; --c3: #181c56; }
+.lookcol--cyan   { --c1: #1b7fc0; --c2: #125f97; --c3: #093f66; }
+.lookcol--teal   { --c1: #0f8a94; --c2: #0a6670; --c3: #054149; }
+.lookcol--ink    { --c1: #27345c; --c2: #19213c; --c3: #0d1222; }
+
+.lookcol__words {
+  max-width: 400px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.lookcol h3 {
+  margin: 0;
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.lookcol p {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.lookcol__go {
+  margin-top: var(--space-1);
+  color: #fff;
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+  border-bottom: 1px solid rgb(255 255 255 / 0.45);
+  padding-bottom: 2px;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.lookcol__go:hover {
+  border-bottom-color: #fff;
+}
+
+/* The screen rises out of the bottom edge rather than sitting in a box. */
+.lookcol__shot {
+  align-self: end;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  box-shadow: 0 -2px 0 rgb(255 255 255 / 0.3), 0 30px 70px rgb(0 0 0 / 0.38);
+  transform: translateY(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+.lookcol:hover .lookcol__shot {
+  transform: translateY(-10px);
+}
+
+.lookart {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The drawings carry real words, so they must be set in the site's face. */
+  font-family: inherit;
+}
+
+@media (max-width: 1080px) {
+  .look__cols { grid-template-columns: 1fr; }
+  .lookcol { min-height: 560px; }
+  .looktab { min-width: 0; justify-items: center; }
+  .looktab > span:not(.looktab__bar) { text-align: center; }
+}
+
+@media (max-width: 760px) {
+  .look__tabs { gap: var(--space-6); }
+  .looktab > span:not(.looktab__bar) { font-size: var(--text-base); }
+  .lookcol { padding: var(--space-10) var(--space-5) 0; min-height: 480px; }
+  .lookcol h3 { font-size: var(--text-3xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lookcol { animation: none; }
+  .looktab.is-on .looktab__fill.is-running { animation: none; }
+  .lookcol:hover .lookcol__shot { transform: none; }
+}
