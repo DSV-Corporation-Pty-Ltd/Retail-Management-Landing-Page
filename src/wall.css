@@ -1,0 +1,345 @@
+
+/* ========================================
+   MAIN WALL CONTAINER
+   ======================================== */
+
+.wall {
+  position: relative;
+  width: 100%;
+
+  overflow: hidden;
+
+  background: var(--color-hero, #ffffff);
+
+  padding: 14px 0 18px;
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+
+/* ========================================
+   3D STAGE
+   ======================================== */
+
+.wall__stage {
+  position: relative;
+
+  width: 100%;
+  height: 500px;
+
+  --card-width: 256px;
+  --card-height: 174px;
+  --wall-perspective: 820px;
+
+  perspective: var(--wall-perspective);
+
+  perspective-origin: 50% 50%;
+
+  transform-style: preserve-3d;
+
+  overflow: visible;
+}
+
+
+/* ========================================
+   INDIVIDUAL ROWS
+   ======================================== */
+
+.wall__row {
+  position: absolute;
+
+  inset: 0;
+
+  transform-style: preserve-3d;
+
+  overflow: visible;
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   INDIVIDUAL CARDS
+   ======================================== */
+
+.wall__card {
+  position: absolute;
+
+  left: calc(50% - var(--card-width) / 2);
+  top: calc(50% - var(--card-height) / 2);
+
+  width: var(--card-width);
+  height: var(--card-height);
+
+  box-sizing: border-box;
+
+  margin: 0;
+
+  padding: clamp(9px, 0.9vw, 15px);
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: clamp(10px, 1vw, 16px);
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  visibility: hidden;
+
+  backface-visibility: hidden;
+
+  transform-origin: center center;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(255, 255, 255, 0.19),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 85% 100%,
+      rgba(255, 255, 255, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      var(--w1),
+      var(--w2) 55%,
+      var(--w3)
+    );
+
+  box-shadow:
+    0 3px 12px rgba(12, 14, 34, 0.08);
+}
+
+
+/* ========================================
+   CARD BACKGROUND TEXTURE
+   ======================================== */
+
+.wall__card::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background:
+    repeating-linear-gradient(
+      124deg,
+      rgba(255, 255, 255, 0.05) 0 2px,
+      transparent 2px 6px
+    ),
+    repeating-linear-gradient(
+      38deg,
+      rgba(0, 0, 0, 0.04) 0 1px,
+      transparent 1px 5px
+    );
+
+  opacity: 0.55;
+}
+
+
+/* ========================================
+   CARD TITLE
+   ======================================== */
+
+.wall__card figcaption {
+  position: relative;
+
+  z-index: 1;
+
+  color: #ffffff;
+
+  font-size: clamp(12px, 0.84vw, 16px);
+
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.01em;
+
+  padding: 0 1px;
+
+  margin: 0 0 10px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* ========================================
+   SCREENSHOT CONTAINER
+   ======================================== */
+
+.wall__shot {
+  position: relative;
+
+  z-index: 1;
+
+  flex: 1;
+
+  min-height: 0;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  background: #f8f9fc;
+
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ========================================
+   SCREENSHOT IMAGE
+   ======================================== */
+
+.wall__shot img {
+  display: block;
+
+  width: 125%;
+
+  max-width: none;
+
+  height: auto;
+
+  margin: 0;
+
+  user-select: none;
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   CARD COLOURS
+   ======================================== */
+
+.wall__card--navy {
+  --w1: #24409c;
+  --w2: #1b3281;
+  --w3: #122258;
+}
+
+.wall__card--ink {
+  --w1: #2a3350;
+  --w2: #1c2438;
+  --w3: #111724;
+}
+
+.wall__card--green {
+  --w1: #1f7049;
+  --w2: #15563a;
+  --w3: #0a3826;
+}
+
+.wall__card--teal {
+  --w1: #10717a;
+  --w2: #0b5a63;
+  --w3: #063b44;
+}
+
+.wall__card--clay {
+  --w1: #a3552a;
+  --w2: #7d3f1f;
+  --w3: #552814;
+}
+
+.wall__card--plum {
+  --w1: #632f8a;
+  --w2: #4b2369;
+  --w3: #311648;
+}
+
+.wall__card--rose {
+  --w1: #a32f55;
+  --w2: #7d2241;
+  --w3: #54142a;
+}
+
+.wall__card--moss {
+  --w1: #4a6a24;
+  --w2: #39521b;
+  --w3: #243611;
+}
+
+.wall__card--indigo {
+  --w1: #3b3f9e;
+  --w2: #2c2f7d;
+  --w3: #1b1d54;
+}
+
+.wall__card--amber {
+  --w1: #a0701f;
+  --w2: #7c5516;
+  --w3: #54390d;
+}
+
+.wall__card--slate {
+  --w1: #3c5570;
+  --w2: #2b4055;
+  --w3: #1a2838;
+}
+
+.wall__card--cyan {
+  --w1: #1a5f93;
+  --w2: #134a74;
+  --w3: #0b304e;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 768px) {
+  .wall {
+    padding: 6px 0 12px;
+  }
+
+  .wall__card {
+    padding: 9px;
+
+    border-radius: 11px;
+  }
+
+  .wall__card figcaption {
+    font-size: 12px;
+
+    margin-bottom: 7px;
+  }
+
+  .wall__shot {
+    border-radius: 6px;
+  }
+}
