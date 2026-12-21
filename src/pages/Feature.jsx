@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from '../router.jsx'
 import { SIGN_UP_URL } from '../config.js'
+import AppLink from '../components/AppLink.jsx'
 import { featureBySlug } from '../features.js'
 import PageHero from '../components/PageHero.jsx'
 
@@ -36,9 +37,9 @@ export default function Feature({ slug }) {
   return (
     <main ref={root} className="page">
       <PageHero eyebrow={page.eyebrow} title={page.title} blurb={page.blurb} kind={page.slug}>
-        <a href={SIGN_UP_URL} className="button button--primary button--lg">
+        <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
           Start free
-        </a>
+        </AppLink>
         <Link to="/features" className="button button--ghost button--lg">
           All features
         </Link>
@@ -65,9 +66,9 @@ export default function Feature({ slug }) {
             <p>Free to start, no card, and your books begin the day you do.</p>
           </div>
           <div className="page__footactions">
-            <a href={SIGN_UP_URL} className="button button--primary button--lg">
+            <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
               Start free
-            </a>
+            </AppLink>
             {next && (
               <Link to={'/' + next.slug} className="button button--ghost button--lg">
                 Next: {next.menu} →

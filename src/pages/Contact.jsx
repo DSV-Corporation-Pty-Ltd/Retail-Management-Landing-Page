@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { COUNTRY, PLATFORM_API, SIGN_UP_URL } from '../config.js'
+import AppLink from '../components/AppLink.jsx'
 import PageHero from '../components/PageHero.jsx'
 import Glyph from '../glyphs.jsx'
 
@@ -23,6 +24,7 @@ const WAYS = [
     text: 'You do not have to speak to anyone first. Open a shop and look around.',
     action: 'Start free',
     href: SIGN_UP_URL,
+    toApp: true,
   },
 ]
 
@@ -137,9 +139,9 @@ export default function Contact() {
         <a href="#form" className="button button--primary button--lg">
           Send a message
         </a>
-        <a href={SIGN_UP_URL} className="button button--ghost button--lg">
+        <AppLink href={SIGN_UP_URL} className="button button--ghost button--lg">
           Start free
-        </a>
+        </AppLink>
       </PageHero>
 
       <section className="section section--tight" id="form">
@@ -265,11 +267,19 @@ export default function Contact() {
                 <div>
                   <h3>{way.title}</h3>
                   <p>{way.text}</p>
-                  {way.href && (
-                    <a className="contact__waylink" href={way.href}>
-                      {way.action} <span aria-hidden="true">&rarr;</span>
-                    </a>
-                  )}
+                  {way.href &&
+                    /* The app opens in a tab of its own; a mailto must not, or
+                       the browser leaves an empty tab behind after handing
+                       over to the mail program. */
+                    (way.toApp ? (
+                      <AppLink className="contact__waylink" href={way.href}>
+                        {way.action} <span aria-hidden="true">&rarr;</span>
+                      </AppLink>
+                    ) : (
+                      <a className="contact__waylink" href={way.href}>
+                        {way.action} <span aria-hidden="true">&rarr;</span>
+                      </a>
+                    ))}
                 </div>
               </div>
             ))}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, navigate, isExternal, useRoute } from '../router.jsx'
 import { SECTIONS, START_HREF, START_LABEL } from '../sections.js'
+import AppLink from './AppLink.jsx'
 import Logo from './Logo.jsx'
 import Glyph from '../glyphs.jsx'
 import { readTheme, applyTheme } from '../theme.js'
@@ -122,13 +123,13 @@ export default function Header() {
             >
               <Glyph name={theme === 'dark' ? 'sun' : 'moon'} size={19} />
             </button>
-            <a
+            <AppLink
               href={START_HREF}
-              onClick={(event) => go(event, START_HREF)}
+              onClick={() => setMenuOpen(false)}
               className="button button--primary site-header__cta"
             >
               {START_LABEL}
-            </a>
+            </AppLink>
             <button
               type="button"
               className="site-header__burger"
@@ -159,13 +160,13 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a
+        <AppLink
           href={START_HREF}
-          onClick={(event) => go(event, START_HREF)}
+          onClick={() => setMenuOpen(false)}
           className="button button--primary button--lg site-sheet__cta"
         >
           {START_LABEL}
-        </a>
+        </AppLink>
         <p className="site-sheet__foot">
           <a href="/privacy" target="_blank" rel="noopener">
             Privacy

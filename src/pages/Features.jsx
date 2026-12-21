@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { SIGN_UP_URL } from '../config.js'
+import AppLink from '../components/AppLink.jsx'
 import { CATEGORIES, UPCOMING, countFeatures } from '../allFeatures.js'
 import Glyph from '../glyphs.jsx'
 import PageHero from '../components/PageHero.jsx'
@@ -114,9 +115,9 @@ export default function Features() {
         }
         kind="features"
       >
-        <a href={SIGN_UP_URL} className="button button--primary button--lg">
+        <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
           Start free
-        </a>
+        </AppLink>
         <a href="#upcoming" className="button button--ghost button--lg">
           What&rsquo;s coming
         </a>
@@ -217,9 +218,9 @@ export default function Features() {
             <p>Free to start, no card, and your books begin the day you do.</p>
           </div>
           <div className="page__footactions">
-            <a href={SIGN_UP_URL} className="button button--primary button--lg">
+            <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
               Start free
-            </a>
+            </AppLink>
           </div>
         </div>
       </section>

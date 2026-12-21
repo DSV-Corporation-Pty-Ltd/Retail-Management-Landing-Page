@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SIGN_UP_URL } from '../config.js'
+import AppLink from '../components/AppLink.jsx'
 import { money, usePlans } from '../usePlans.js'
 import { FAQ } from '../faq.js'
 import Faq from '../components/Faq.jsx'
@@ -110,9 +111,9 @@ export default function Pricing() {
         }
         kind="pricing"
       >
-        <a href={SIGN_UP_URL} className="button button--primary button--lg">
+        <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
           Start free
-        </a>
+        </AppLink>
       </PageHero>
 
       <section className="section section--tight plan-compare">
@@ -135,9 +136,9 @@ export default function Pricing() {
               We couldn&rsquo;t load today&rsquo;s prices just now. Open the app and the current plans
               are on the Subscription page — and every new shop starts on a free trial.
             </p>
-            <a href={SIGN_UP_URL} className="button button--primary">
+            <AppLink href={SIGN_UP_URL} className="button button--primary">
               Start free
-            </a>
+            </AppLink>
           </div>
         ) : (
           <>
@@ -211,12 +212,12 @@ export default function Pricing() {
                           <span className="plan-card__price-soon">Ask us</span>
                         )}
                       </div>
-                      <a
+                      <AppLink
                         href={SIGN_UP_URL}
                         className={'button plan-card__button' + (best ? '' : ' plan-card__button--quiet')}
                       >
                         Start free
-                      </a>
+                      </AppLink>
                       {plan.trialDays > 0 && (
                         <small className="plan-card__trial">{plan.trialDays} days free to try</small>
                       )}

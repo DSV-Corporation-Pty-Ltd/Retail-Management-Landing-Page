@@ -2,6 +2,7 @@
 import { useLayoutEffect, useRef, useId } from 'react'
 import { Link } from '../router.jsx'
 import { SIGN_UP_URL } from '../config.js'
+import AppLink from './AppLink.jsx'
 import { GLYPHS } from '../glyphs.jsx'
 
 /* ========================================
@@ -506,12 +507,12 @@ export default function BranchGlobe() {
 
         <div className="globe__actions">
 
-          <a
+          <AppLink
             href={SIGN_UP_URL}
             className="button button--primary button--lg"
           >
             Start free
-          </a>
+          </AppLink>
 
           <Link
             to="/team"

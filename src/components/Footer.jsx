@@ -1,5 +1,6 @@
 import { navigate, isExternal } from '../router.jsx'
 import { ALL_PAGES as SECTIONS, START_HREF, START_LABEL } from '../sections.js'
+import AppLink from './AppLink.jsx'
 import Logo from './Logo.jsx'
 
 /*
@@ -50,13 +51,9 @@ export default function Footer() {
             The billing counter, the stock room and the account books in one app — for
             single shops and growing chains.
           </p>
-          <a
-            href={START_HREF}
-            onClick={(event) => go(event, START_HREF)}
-            className="button button--primary site-footer__cta"
-          >
+          <AppLink href={START_HREF} className="button button--primary site-footer__cta">
             {START_LABEL}
-          </a>
+          </AppLink>
         </div>
 
         <nav className="site-footer__col" aria-label="Product">

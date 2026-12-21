@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from '../router.jsx'
 import { SIGN_IN_URL, SIGN_UP_URL } from '../config.js'
+import AppLink from '../components/AppLink.jsx'
 import CardWall from '../components/CardWall.jsx'
 import HeroCart from '../components/HeroCart.jsx'
 import BranchGlobe from '../components/BranchGlobe.jsx'
@@ -52,15 +53,15 @@ export default function Home() {
               year. Start free today — no card, no waiting list.
             </p>
             <div className="hero__actions reveal">
-              <a href={SIGN_UP_URL} className="button button--primary button--lg">
+              <AppLink href={SIGN_UP_URL} className="button button--primary button--lg">
                 Start free
-              </a>
+              </AppLink>
               <Link to="/billing" className="button button--ghost button--lg">
                 See what it does
               </Link>
             </div>
             <p className="hero__note reveal">
-              Already have a shop here? <a href={SIGN_IN_URL}>Sign in</a>
+              Already have a shop here? <AppLink href={SIGN_IN_URL}>Sign in</AppLink>
             </p>
           </div>
 
