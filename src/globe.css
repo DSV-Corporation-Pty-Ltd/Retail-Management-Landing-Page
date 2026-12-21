@@ -1,0 +1,598 @@
+
+/* ========================================
+   ECOSYSTEM SECTION
+   ======================================== */
+
+.globe {
+  --hardware-color: var(--color-accent, #315dd9);
+
+  --software-color: #168873;
+
+  position: relative;
+
+  padding: var(--space-10, 64px) 0 0;
+
+  overflow: hidden;
+
+  background: var(--color-canvas, #ffffff);
+}
+
+
+/* ========================================
+   SECTION CONTENT
+   ======================================== */
+
+.globe__words {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: var(--content-max-width, 1200px);
+
+  margin: 0 auto;
+
+  padding: 0 var(--space-6, 24px);
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(0, 0.75fr);
+
+  gap: var(--space-12, 48px);
+
+  align-items: center;
+
+  text-align: start;
+}
+
+.globe__say {
+  max-width: 580px;
+}
+
+.globe__words h2 {
+  margin: 0 0 18px;
+
+  font-size: clamp(2rem, 4vw, 3.2rem);
+
+  font-weight: 600;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.035em;
+
+  color: var(--color-text, #151927);
+}
+
+.globe__blurb {
+  margin: 0;
+
+  font-size: var(--text-lg, 17px);
+
+  line-height: 1.7;
+
+  color: var(--color-text-muted, #647084);
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+
+.globe__actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  gap: var(--space-3, 12px);
+}
+
+
+/* ========================================
+   HARDWARE AND SOFTWARE LEGEND
+   ======================================== */
+
+.globe__legend {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+  margin: 28px auto 0;
+
+  padding: 0 20px;
+}
+
+.globe__legend span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  color: var(--color-text-muted, #647084);
+}
+
+.legend-dot {
+  display: inline-block;
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+.legend-dot--hardware {
+  background: var(--hardware-color);
+}
+
+.legend-dot--software {
+  background: var(--software-color);
+}
+
+
+/* ========================================
+   WIDE SHALLOW GLOBE STAGE
+   ======================================== */
+
+.globe__stage {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 1440px;
+
+  height: clamp(120px, 14.58vw, 210px);
+
+  margin: 8px auto 0;
+
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 75%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 75%,
+    transparent 100%
+  );
+}
+
+.globe__stage svg {
+  display: block;
+
+  position: relative;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 100%;
+
+  min-width: 720px;
+
+  height: 100%;
+
+  overflow: visible;
+}
+
+
+/* ========================================
+   GLASSY SPHERE GRADIENT
+   ======================================== */
+
+.globe__sphere-top {
+  stop-color: var(--color-surface, #ffffff);
+
+  stop-opacity: 0.85;
+}
+
+.globe__sphere-middle {
+  stop-color: var(--hardware-color);
+
+  stop-opacity: 0.065;
+}
+
+.globe__sphere-bottom {
+  stop-color: #a7bce8;
+
+  stop-opacity: 0.22;
+}
+
+
+/* ========================================
+   AMBIENT GLOW
+   ======================================== */
+
+.globe__glow-centre {
+  stop-color: var(--hardware-color);
+
+  stop-opacity: 0.13;
+}
+
+.globe__glow-edge {
+  stop-color: var(--hardware-color);
+
+  stop-opacity: 0;
+}
+
+
+/* ========================================
+   ATMOSPHERIC SMOKE
+   ======================================== */
+
+.globe__atmosphere {
+  pointer-events: none;
+
+  opacity: 0.7;
+
+  animation:
+    globeAtmosphere 14s ease-in-out infinite;
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+}
+
+@keyframes globeAtmosphere {
+  0%,
+  100% {
+    transform: translateX(-18px);
+
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateX(18px);
+
+    opacity: 0.85;
+  }
+}
+
+
+/* ========================================
+   SPHERICAL WIREFRAME
+   ======================================== */
+
+.globe__grid {
+  fill: none;
+
+  stroke: var(--hardware-color);
+
+  stroke-linecap: round;
+
+  stroke-width: 1;
+}
+
+.globe__grid--front {
+  opacity: 0.13;
+}
+
+.globe__grid--back {
+  opacity: 0.035;
+
+  stroke-dasharray: 3 5;
+}
+
+.globe__outline {
+  fill: none;
+
+  stroke: var(--hardware-color);
+
+  stroke-width: 1;
+
+  stroke-opacity: 0.17;
+}
+
+
+/* ========================================
+   CONNECTION LINES
+   ======================================== */
+
+.connection {
+  fill: none;
+
+  stroke-width: 1.1;
+
+  stroke-linecap: round;
+}
+
+.connection--hardware {
+  stroke: var(--hardware-color);
+}
+
+.connection--software {
+  stroke: var(--software-color);
+}
+
+
+/* ========================================
+   ECOSYSTEM NODE COLOURS
+   ======================================== */
+
+.gnode--hardware {
+  --node-color: var(--hardware-color);
+}
+
+.gnode--software {
+  --node-color: var(--software-color);
+}
+
+
+/* ========================================
+   GLASSY HARDWARE AND SOFTWARE ICONS
+   ======================================== */
+
+.gnode__tile {
+  fill: var(--color-surface, #ffffff);
+
+  fill-opacity: 0.72;
+
+  stroke: var(--node-color);
+
+  stroke-width: 0.8;
+
+  stroke-opacity: 0.28;
+}
+
+.gnode__cart {
+  fill: none;
+
+  stroke: var(--node-color);
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+.gnode__basket {
+  fill: var(--node-color);
+
+  opacity: 0.12;
+}
+
+.gnode__wheel {
+  fill: var(--node-color);
+}
+
+
+/* ========================================
+   SOLID ICON VARIATIONS
+   ======================================== */
+
+.gnode--solid .gnode__tile {
+  fill: var(--node-color);
+
+  fill-opacity: 0.85;
+
+  stroke: none;
+}
+
+.gnode--solid .gnode__cart {
+  stroke: #ffffff;
+}
+
+.gnode--solid .gnode__basket {
+  fill: #ffffff;
+
+  opacity: 0.2;
+}
+
+.gnode--solid .gnode__wheel {
+  fill: #ffffff;
+}
+
+
+/* ========================================
+   GRADIENT BRAND TEXT
+   ======================================== */
+
+.gname__gradient-start {
+  stop-color: var(--color-text, #111827);
+}
+
+.gname__gradient-middle {
+  stop-color: #263d70;
+}
+
+.gname__gradient-end {
+  stop-color: var(--hardware-color);
+}
+
+.gname__text {
+  font-family: inherit;
+
+  font-size: 40px;
+
+  font-weight: 600;
+
+  letter-spacing: -0.045em;
+
+  opacity: 1;
+
+  pointer-events: none;
+
+  paint-order: stroke fill;
+
+  stroke: rgba(255, 255, 255, 0.15);
+
+  stroke-width: 0.5;
+}
+
+
+/* ========================================
+   TRANSPARENT MIST BEHIND BRAND TEXT
+   ======================================== */
+
+.gname__mist-centre {
+  stop-color: var(--color-surface, #ffffff);
+
+  stop-opacity: 0.55;
+}
+
+.gname__mist-middle {
+  stop-color: #d7e4ff;
+
+  stop-opacity: 0.16;
+}
+
+.gname__mist-edge {
+  stop-color: #d7e4ff;
+
+  stop-opacity: 0;
+}
+
+.gname__mist {
+  pointer-events: none;
+
+  animation: globeMist 7s ease-in-out infinite;
+
+  transform-box: fill-box;
+
+  transform-origin: center;
+}
+
+@keyframes globeMist {
+  0%,
+  100% {
+    transform: translateX(-8px) scale(1);
+
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateX(8px) scale(1.12);
+
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 900px) {
+  .globe {
+    padding-top: var(--space-10, 48px);
+  }
+
+  .globe__words {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .globe__say {
+    max-width: 650px;
+  }
+
+  .globe__actions {
+    justify-content: flex-start;
+  }
+
+  .globe__stage {
+    height: 145px;
+
+    margin-top: 6px;
+  }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 600px) {
+  .globe__words {
+    padding: 0 22px;
+  }
+
+  .globe__words h2 {
+    font-size: 2rem;
+
+    line-height: 1.15;
+  }
+
+  .globe__blurb {
+    font-size: 15px;
+  }
+
+  .globe__legend {
+    margin-top: 26px;
+
+    gap: 16px;
+  }
+
+  .globe__legend span {
+    font-size: 12px;
+  }
+
+  .globe__stage {
+    height: 115px;
+
+    margin-top: 0;
+  }
+
+  .globe__stage svg {
+    min-width: 700px;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gname__mist,
+  .globe__atmosphere {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   FOOTER INTEGRATION
+   ======================================== */
+
+.site main:has(.globe) + .site-footer {
+  margin-top: 0;
+}
+
+/* The wordmark in dark mode. Its middle and end stops were a deep navy and
+   the accent blue — both chosen against a white page, and both near-invisible
+   on the dark globe: "DSV" read clearly and "Corp Retail" sank into it. Here
+   the gradient runs the other way, from white to a pale sky. */
+:root[data-theme='dark'] .gname__gradient-start {
+  stop-color: #ffffff;
+}
+
+:root[data-theme='dark'] .gname__gradient-middle {
+  stop-color: #cfe0f8;
+}
+
+:root[data-theme='dark'] .gname__gradient-end {
+  stop-color: #7fb0f2;
+}
