@@ -1,0 +1,292 @@
+/* ============================================================================
+   The hero that opens every page but the home page: words left, the page's own
+   3-D cluster right. Built from our glyphs, never from a screenshot.
+   ========================================================================= */
+
+.phero {
+  position: relative;
+  overflow: hidden;
+  /* Plain, like the home hero. */
+  background: var(--color-hero);
+  padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-16);
+}
+
+.phero__inner {
+  position: relative;
+  /* The header's container, same as the home hero. */
+  max-width: var(--content-max-width);
+  padding-inline: var(--space-6);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.phero__say {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: var(--space-5);
+}
+
+.phero__title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+  max-width: 16ch;
+}
+
+.phero__blurb {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 54ch;
+}
+
+.phero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ---- the cluster ------------------------------------------------------- */
+
+.art {
+  position: relative;
+  height: 420px;
+  display: grid;
+  place-items: center;
+  --art: var(--accent);
+}
+
+.art--billing  { --art: #2f55de; }
+.art--stock    { --art: #1d8a86; }
+.art--accounting { --art: #6845c0; }
+.art--customers  { --art: #c2487a; }
+.art--team     { --art: #3b5bd9; }
+.art--reports  { --art: #1b7fa8; }
+.art--tax      { --art: #2b8a5a; }
+.art--pricing  { --art: #2f55de; }
+.art--features { --art: #4a44c7; }
+
+.art__glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--art) 22%, transparent), transparent 62%);
+  filter: blur(12px);
+}
+
+/* Two rings, lying flat in perspective, that the satellites sit on. */
+.art__ring {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--art) 26%, transparent);
+  border-radius: 50%;
+}
+
+.art__ring--a { width: 300px; height: 112px; }
+.art__ring--b { width: 406px; height: 152px; }
+
+.art__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+}
+
+.art__main,
+.art__sat {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  animation: art-bob 7s var(--ease-out) infinite;
+}
+
+.art__main {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, var(--art), color-mix(in srgb, var(--art) 62%, #0b1030));
+  color: #fff;
+  box-shadow: 0 26px 58px color-mix(in srgb, var(--art) 34%, transparent);
+  transform: rotateY(-16deg) rotateX(9deg);
+}
+
+.art__sat {
+  width: 60px;
+  height: 60px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--art);
+  box-shadow: var(--shadow-md);
+}
+
+/* Spread round the middle at different depths, each drifting on its own clock. */
+.art__sat--1 { transform: translate3d(-150px, -104px, 50px) rotateY(-16deg); animation-delay: 0.3s; }
+.art__sat--2 { transform: translate3d(138px, -82px, -30px) rotateY(-16deg); animation-delay: 1.1s; }
+.art__sat--3 { transform: translate3d(-178px, 54px, -60px) rotateY(-16deg); animation-delay: 1.9s; }
+.art__sat--4 { transform: translate3d(160px, 86px, 60px) rotateY(-16deg); animation-delay: 0.7s; }
+.art__sat--5 { transform: translate3d(-18px, 132px, 20px) rotateY(-16deg); animation-delay: 1.5s; }
+
+@keyframes art-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art__main,
+  .art__sat {
+    animation: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .phero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .phero__say {
+    align-items: center;
+    text-align: center;
+  }
+
+  .phero__title { max-width: none; }
+  .phero__actions { justify-content: center; }
+
+  .art { height: 330px; }
+  .art__glow { width: 320px; height: 320px; }
+  .art__ring--a { width: 240px; height: 90px; }
+  .art__ring--b { width: 320px; height: 120px; }
+  .art__main { width: 94px; height: 94px; }
+  .art__sat { width: 52px; height: 52px; }
+  .art__sat--1 { transform: translate3d(-116px, -82px, 50px); }
+  .art__sat--2 { transform: translate3d(108px, -64px, -30px); }
+  .art__sat--3 { transform: translate3d(-138px, 44px, -60px); }
+  .art__sat--4 { transform: translate3d(126px, 68px, 60px); }
+  .art__sat--5 { transform: translate3d(-14px, 104px, 20px); }
+}
+
+/* ============================================================================
+   The drawn scenes on the page heroes (components/HeroArt.jsx).
+   ========================================================================= */
+
+.art--scene {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.hart {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  /* The scenes carry words, so they must be set in the site's face. */
+  font-family: inherit;
+  overflow: visible;
+}
+
+/* Things that hang in the air: a slow rise and fall, each on its own clock. */
+.hart__float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hart-float 6.4s ease-in-out infinite;
+}
+
+@keyframes hart-float {
+  0%, 100% { translate: 0 -7px; }
+  50% { translate: 0 7px; }
+}
+
+/* The receipt, easing up out of the slot. */
+.hart__creep {
+  transform-box: fill-box;
+  animation: hart-creep 7.5s ease-in-out infinite;
+}
+
+@keyframes hart-creep {
+  0%, 100% { translate: 0 10px; }
+  55% { translate: 0 -4px; }
+}
+
+/* The trolley, rocking as if it had just been pushed. */
+.hart__roll {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: hart-roll 5.6s ease-in-out infinite;
+}
+
+@keyframes hart-roll {
+  0%, 100% { rotate: -1.4deg; }
+  50% { rotate: 1.4deg; }
+}
+
+/* A charge running back down a circuit run to the middle. */
+.hart__pulse {
+  stroke-dasharray: 26 460;
+  stroke-dashoffset: 486;
+  animation: hart-pulse 3.4s linear infinite;
+}
+
+@keyframes hart-pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+.hart__pulsering {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hart-ring 3.4s ease-out infinite;
+}
+
+@keyframes hart-ring {
+  0% { scale: 1; opacity: 0.7; }
+  70%, 100% { scale: 1.3; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hart__float,
+  .hart__creep,
+  .hart__roll,
+  .hart__pulse,
+  .hart__pulsering {
+    animation: none;
+  }
+}
+
+/* A line that draws itself in, once, as the page settles. */
+.hart__draw {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: hart-draw 2.4s var(--ease-out) forwards;
+}
+
+@keyframes hart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* The price tag, hanging on its string. */
+.hart__swing {
+  transform-box: fill-box;
+  transform-origin: 20% 14%;
+  animation: hart-swing 7s ease-in-out infinite;
+}
+
+@keyframes hart-swing {
+  0%, 100% { rotate: -2.2deg; }
+  50% { rotate: 2.2deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hart__draw { animation: none; stroke-dashoffset: 0; }
+  .hart__swing { animation: none; }
+}
