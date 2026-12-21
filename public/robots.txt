@@ -1,0 +1,11 @@
+# DSV Corp Retail — the marketing site.
+User-agent: *
+Allow: /
+
+# Nothing a search result should land on: the legal pages carry noindex of
+# their own as well, so a crawler that ignores this file still gets the message.
+Disallow: /privacy
+Disallow: /terms
+Disallow: /delete-account
+
+Sitemap: __SITE_URL__/sitemap.xml
