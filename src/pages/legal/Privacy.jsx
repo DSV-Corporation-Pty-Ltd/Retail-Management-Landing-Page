@@ -1,5 +1,5 @@
 import { Link } from '../../router.jsx'
-import { LegalHead, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
+import { LegalPage, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
 
 const PUBLISHER = [
   ['App name', 'DSV Corp Retail'],
@@ -30,11 +30,14 @@ function Email() {
 
 export default function Privacy() {
   return (
-    <main className="legal">
-      <LegalHead title="Privacy Policy" current="/privacy" />
+    <LegalPage
+      title="Privacy Policy"
+      intro={"What the DSV Corp Retail app and website do with personal information \u2014 what we collect, why, who receives it, how long we keep it, and the rights you have."}
+      meta={"Last updated: " + LAST_UPDATED + " \u00b7 Version 1.0"}
+      current="/privacy"
+    >
 
       <section className="legal__section">
-        <p className="legal__updated">Last updated: {LAST_UPDATED} · Version 1.0</p>
 
         <p>
           This policy explains, plainly, what personal information the{' '}
@@ -424,6 +427,6 @@ export default function Privacy() {
           Email: <Email />
         </p>
       </section>
-    </main>
+    </LegalPage>
   )
 }

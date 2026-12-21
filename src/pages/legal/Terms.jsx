@@ -1,12 +1,15 @@
-import { LegalHead, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
+import { LegalPage, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
 
 export default function Terms() {
   return (
-    <main className="legal">
-      <LegalHead title="Terms & Conditions" current="/terms" />
+    <LegalPage
+      title="Terms & Conditions"
+      intro={"The agreement between your business and DSV Corporation Pty Ltd for the use of DSV Corp Retail."}
+      meta={"Last updated: " + LAST_UPDATED}
+      current="/terms"
+    >
 
       <section className="legal__section">
-        <p className="legal__updated">Last updated: {LAST_UPDATED}</p>
 
         <p>
           These terms apply to your use of the <strong>DSV Corp Retail</strong> website
@@ -79,6 +82,6 @@ export default function Terms() {
           </li>
         </ol>
       </section>
-    </main>
+    </LegalPage>
   )
 }

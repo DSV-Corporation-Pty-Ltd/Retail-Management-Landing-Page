@@ -1,4 +1,4 @@
-import { LegalHead, SUPPORT_EMAIL } from './Shared.jsx'
+import { LegalPage, SUPPORT_EMAIL } from './Shared.jsx'
 
 function Email() {
   return <a href={'mailto:' + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
@@ -6,8 +6,12 @@ function Email() {
 
 export default function DeleteAccount() {
   return (
-    <main className="legal">
-      <LegalHead title="Delete your account and data" current="/delete-account" />
+    <LegalPage
+      title="Delete your account and data"
+      intro={"How to close a DSV Corp Retail account, what is removed, and what we have to keep."}
+      meta={"Last updated: " + LAST_UPDATED}
+      current="/delete-account"
+    >
 
       <section className="legal__section">
         <p>
@@ -82,6 +86,6 @@ export default function DeleteAccount() {
           <strong>not</strong> delete your account. Use the steps above for that.
         </p>
       </section>
-    </main>
+    </LegalPage>
   )
 }
