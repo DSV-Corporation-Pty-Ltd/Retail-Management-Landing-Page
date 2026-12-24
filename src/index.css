@@ -1,5 +1,5 @@
 /*
- * Design tokens for the DSV Corp Retail website.
+ * Design tokens for the Nivitva website.
  * Trimmed from the app's frontend/src/styles/tokens.css so the site and the app
  * share one look: same font, navy accent, surfaces, radii and motion.
  */
@@ -81,6 +81,9 @@
   --color-warning: #d97706;
 
   --color-accent: var(--accent);
+  /* The price tag in the logo: the one warm note in the mark, its own colour so it does
+     not follow the accent. */
+  --color-logo-tag: #feaa05;
   --color-accent-strong: var(--accent-strong);
   --color-accent-text: var(--accent-strong);
   --color-accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
