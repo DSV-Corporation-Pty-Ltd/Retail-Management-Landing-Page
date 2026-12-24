@@ -152,7 +152,7 @@ function createMeridians(spin) {
 
 
 /* ========================================
-   DSV CORP RETAIL ECOSYSTEM
+   NIVITVA ECOSYSTEM
    ======================================== */
 
 const BANDS = [
@@ -835,7 +835,7 @@ export default function BranchGlobe() {
               }}
               className="gname__text"
             >
-              DSV Corp Retail
+              Nivitva
             </text>
 
           </g>

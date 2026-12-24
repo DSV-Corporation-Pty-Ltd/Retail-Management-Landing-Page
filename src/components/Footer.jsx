@@ -40,11 +40,11 @@ export default function Footer() {
             href="/"
             className="site-footer__brandline"
             onClick={(event) => go(event, '/')}
-            aria-label="DSV Corp Retail — home"
+            aria-label="Nivitva — home"
           >
             <Logo size={30} />
             <span className="site-footer__name">
-              DSV Corp <strong>Retail</strong>
+              <strong>Nivitva</strong>
             </span>
           </a>
           <p className="site-footer__tagline">

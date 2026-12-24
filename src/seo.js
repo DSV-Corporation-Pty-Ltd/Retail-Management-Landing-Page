@@ -17,7 +17,7 @@ import { FEATURES } from './features.js'
  */
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://www.dsvcorpretail.com').replace(/\/+$/, '')
 
-export const SITE_NAME = 'DSV Corp Retail'
+export const SITE_NAME = 'Nivitva'
 
 /* 1200x630, drawn by scripts/og-image.mjs and written into public/. */
 export const OG_IMAGE = '/og.png'
@@ -25,14 +25,14 @@ export const OG_IMAGE = '/og.png'
 const BASE = [
   {
     path: '/',
-    title: 'DSV Corp Retail — billing, stock and books for Indian shops',
+    title: 'Nivitva — billing, stock and books for Indian shops',
     description:
       'One app for the counter, the stock room and the accounts. GST billing, live stock across every branch, ' +
       'supplier purchases and books that write themselves. Free to start, no card.',
   },
   {
     path: '/features',
-    title: 'All features — everything DSV Corp Retail does',
+    title: 'All features — everything Nivitva does',
     description:
       'Every feature in one place, grouped the way a shopkeeper would group them: the counter, products, stock ' +
       'and buying, customers, money and books, people, tax and reports.',
@@ -63,9 +63,9 @@ const AREAS = FEATURES.map((f) => ({
 
 /* Real pages, but nothing a search result should ever land on. */
 const LEGAL = [
-  { path: '/privacy', title: 'Privacy Policy — ' + SITE_NAME, description: 'How DSV Corp Retail handles your data.', noIndex: true },
-  { path: '/terms', title: 'Terms & Conditions — ' + SITE_NAME, description: 'The terms you agree to when you use DSV Corp Retail.', noIndex: true },
-  { path: '/delete-account', title: 'Delete your account — ' + SITE_NAME, description: 'How to delete your DSV Corp Retail account and what happens to your data.', noIndex: true },
+  { path: '/privacy', title: 'Privacy Policy — ' + SITE_NAME, description: 'How Nivitva handles your data.', noIndex: true },
+  { path: '/terms', title: 'Terms & Conditions — ' + SITE_NAME, description: 'The terms you agree to when you use Nivitva.', noIndex: true },
+  { path: '/delete-account', title: 'Delete your account — ' + SITE_NAME, description: 'How to delete your Nivitva account and what happens to your data.', noIndex: true },
 ]
 
 export const PAGES = BASE.concat(AREAS).concat(LEGAL)

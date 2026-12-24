@@ -4,7 +4,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      intro={"The agreement between your business and DSV Corporation Pty Ltd for the use of DSV Corp Retail."}
+      intro={"The agreement between your business and DSV Corporation Pty Ltd for the use of Nivitva."}
       meta={"Last updated: " + LAST_UPDATED}
       current="/terms"
     >
@@ -12,7 +12,7 @@ export default function Terms() {
       <section className="legal__section">
 
         <p>
-          These terms apply to your use of the <strong>DSV Corp Retail</strong> website
+          These terms apply to your use of the <strong>Nivitva</strong> website
           and app (&ldquo;the Service&rdquo;), provided by DSV Corporation Pty Ltd
           (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By using the Service, you agree to them.
         </p>

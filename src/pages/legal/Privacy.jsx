@@ -2,7 +2,7 @@ import { Link } from '../../router.jsx'
 import { LegalPage, LAST_UPDATED, SUPPORT_EMAIL, COMPANY_ADDRESS } from './Shared.jsx'
 
 const PUBLISHER = [
-  ['App name', 'DSV Corp Retail'],
+  ['App name', 'Nivitva'],
   ['Package name', 'com.dsvcorporationptyltd.rms'],
   ['Platforms', 'Android and iOS (phone and tablet), and the website'],
   ['Distributed through', 'Google Play and the Apple App Store'],
@@ -32,7 +32,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro={"What the DSV Corp Retail app and website do with personal information \u2014 what we collect, why, who receives it, how long we keep it, and the rights you have."}
+      intro={"What the Nivitva app and website do with personal information \u2014 what we collect, why, who receives it, how long we keep it, and the rights you have."}
       meta={"Last updated: " + LAST_UPDATED + " \u00b7 Version 1.0"}
       current="/privacy"
     >
@@ -41,7 +41,7 @@ export default function Privacy() {
 
         <p>
           This policy explains, plainly, what personal information the{' '}
-          <strong>DSV Corp Retail</strong> app and website handle, why, who receives it,
+          <strong>Nivitva</strong> app and website handle, why, who receives it,
           how long we keep it and what rights you have. If you do not agree with this
           policy, please do not use the Service.
         </p>
@@ -105,9 +105,9 @@ export default function Privacy() {
           </table>
         </div>
 
-        <h3>1. DSV Corp Retail in one minute</h3>
+        <h3>1. Nivitva in one minute</h3>
         <p>
-          DSV Corp Retail is point-of-sale and shop management software for retail
+          Nivitva is point-of-sale and shop management software for retail
           businesses. A business sets up its account and invites its own staff, giving
           each person a role and the shops they can access. There is no consumer sign-up,
           no advertising and no data-broker relationship. We are paid by the businesses

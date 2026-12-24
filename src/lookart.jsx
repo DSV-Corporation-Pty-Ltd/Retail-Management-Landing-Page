@@ -74,7 +74,7 @@ function Frame({ children, section, crumb, action }) {
       <line x1="0" y1="44" x2="520" y2="44" stroke={LINE} strokeWidth="1" />
       <rect x="18" y="15" width="15" height="15" rx="4.5" fill={BLUE} />
       <T x={40} y={26} size={10} weight={600}>
-        DSV Corp Retail
+        Nivitva
       </T>
       <T x={126} y={26} size={10} fill="#b4bbcd">
         ›

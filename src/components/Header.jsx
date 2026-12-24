@@ -86,10 +86,10 @@ export default function Header() {
     <>
       <header className={cls}>
         <div className="site-header__inner">
-          <Link to="/" className="site-header__brand" aria-label="DSV Corp Retail — home">
+          <Link to="/" className="site-header__brand" aria-label="Nivitva — home">
             <Logo />
             <span className="site-header__name">
-              DSV Corp <strong>Retail</strong>
+              <strong>Nivitva</strong>
             </span>
           </Link>
 

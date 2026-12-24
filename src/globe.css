@@ -520,8 +520,8 @@
 
 /* The wordmark in dark mode. Its middle and end stops were a deep navy and
    the accent blue — both chosen against a white page, and both near-invisible
-   on the dark globe: "DSV" read clearly and "Corp Retail" sank into it. Here
-   the gradient runs the other way, from white to a pale sky. */
+   on the dark globe, where the tail of the name sank into it. Here the
+   gradient runs the other way, from white to a pale sky. */
 :root[data-theme='dark'] .gname__gradient-start {
   stop-color: #ffffff;
 }
