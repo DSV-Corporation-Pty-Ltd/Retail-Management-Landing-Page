@@ -2106,6 +2106,11 @@
   align-items: start;
 }
 
+/* No contents list: the body takes the whole width instead of the 232px side track. */
+.legal-layout--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .legal-toc {
   position: sticky;
   top: calc(60px + var(--space-6));

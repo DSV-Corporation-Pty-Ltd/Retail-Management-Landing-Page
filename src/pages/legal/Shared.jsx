@@ -107,15 +107,16 @@ function BackToTop() {
 export function LegalPage({ title, intro, meta, current, children }) {
   const body = useRef(null)
   const { items, active } = useContents(body, current)
+  const hasContents = items.length > 2
 
   return (
     <div className="legal-page">
       <div className="legal-bar">
         <div className="legal-bar__inner">
-          <Link to="/" className="legal-bar__brand" aria-label="DSV Corp Retail — home">
+          <Link to="/" className="legal-bar__brand" aria-label="Nivitva — home">
             <Logo size={26} />
             <span>
-              DSV Corp <strong>Retail</strong>
+              <strong>Nivitva</strong>
             </span>
           </Link>
           <Link to="/" className="legal-bar__back">
@@ -145,8 +146,12 @@ export function LegalPage({ title, intro, meta, current, children }) {
         </div>
       </header>
 
-      <div className="legal-layout">
-        {items.length > 2 ? (
+      {/* Without enough headings there is no contents list, and then the page is one column:
+          the grid's first track is a fixed 232px, so a body left in it comes out as a narrow
+          strip (which is what the Terms page did - its sections are a numbered list, not
+          headings). */}
+      <div className={'legal-layout' + (hasContents ? '' : ' legal-layout--solo')}>
+        {hasContents ? (
           <aside className="legal-toc" aria-label="On this page">
             <p className="legal-toc__title">On this page</p>
             <ol>

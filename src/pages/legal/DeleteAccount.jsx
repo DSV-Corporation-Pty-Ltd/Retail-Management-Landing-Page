@@ -1,4 +1,4 @@
-import { LegalPage, SUPPORT_EMAIL } from './Shared.jsx'
+import { LegalPage, LAST_UPDATED, SUPPORT_EMAIL } from './Shared.jsx'
 
 function Email() {
   return <a href={'mailto:' + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
@@ -8,14 +8,14 @@ export default function DeleteAccount() {
   return (
     <LegalPage
       title="Delete your account and data"
-      intro={"How to close a DSV Corp Retail account, what is removed, and what we have to keep."}
+      intro={"How to close a Nivitva account, what is removed, and what we have to keep."}
       meta={"Last updated: " + LAST_UPDATED}
       current="/delete-account"
     >
 
       <section className="legal__section">
         <p>
-          This explains how to delete your <strong>DSV Corp Retail</strong> account and
+          This explains how to delete your <strong>Nivitva</strong> account and
           data. The app and website are provided by DSV Corporation Pty Ltd.
         </p>
 
